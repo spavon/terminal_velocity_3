@@ -22,7 +22,7 @@ def main():
     )
     args, remaining_argv = parser.parse_known_args()
     config_file = os.path.abspath(os.path.expanduser(args.config))
-    config = configparser.SafeConfigParser()
+    config = configparser.ConfigParser()
     config.read(config_file)
     defaults = dict(config.items('DEFAULT'))
     description = __doc__
@@ -50,7 +50,7 @@ def main():
         '-e',
         '--editor',
         action='store',
-        default=defaults.get('editor', os.getenv('EDITOR', 'pico')),
+        default=defaults.get('editor', os.getenv('EDITOR', 'vim')),
         dest='editor',
         help='the text editor to use (default: %(default)s)',
     )
